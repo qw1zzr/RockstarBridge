@@ -1,0 +1,72 @@
+# RockstarBridge
+
+**A lightweight launch bridge for Rockstar Games titles.**
+
+RockstarBridge starts a game executable from a selected directory and remains active while the game process is running. It is intended for setups where a game is started through Rockstar Games Launcher or a separate executable, while another application such as Steam needs to track the running process.
+
+## Features
+
+- Launches an executable from a directory supplied at startup.
+- Uses the selected directory as the process working directory.
+- Waits for the configured game process to appear, then monitors it until it exits.
+- Checks for an already-running process with the configured executable name before starting another copy.
+- Can automatically detect a standard GTA V Enhanced installation when launched without custom arguments.
+- Removes selected Steam-related environment variables from its own process environment before launching the game.
+
+Custom launch mode can be tried with other Rockstar Games Launcher titles, but compatibility is not guaranteed. Games may use different launcher processes, bootstrap executables, or process names.
+
+## Usage
+
+### Custom game directory
+
+```text
+RockstarBridge.exe --launch "D:\Games\MyRockstarGame" --exe Game.exe
+```
+
+- `--launch` specifies the directory containing the game executable.
+- `--exe` specifies the executable file name only, not its full path.
+- Both arguments are required for custom launch mode.
+- The executable must be located directly inside the directory specified by `--launch`.
+
+For example:
+
+```text
+--launch "D:\Games\Example" --exe Example.exe
+```
+
+### Steam launch options
+
+Set `RockstarBridge.exe` as the game's executable in Steam, then place the custom arguments in the game's Launch Options:
+
+```text
+--launch "D:\Games\MyRockstarGame" --exe Game.exe
+```
+
+RockstarBridge does not modify Steam settings automatically. The exact setup depends on how the game is configured in the Steam library.
+
+### Automatic GTA V Enhanced detection
+
+When started without arguments, RockstarBridge searches for a standard GTA V Enhanced installation. If it finds `PlayGTAV.exe`, it starts it and monitors the GTA V Enhanced game processes.
+
+## How it works
+
+1. Checks the selected directory and executable.
+2. Checks whether a process with the configured executable name is already running.
+3. Starts the executable with the selected directory as its working directory.
+4. Waits up to 180 seconds for the monitored process to appear.
+5. Checks the process approximately once per second and exits after it is no longer running.
+
+Process tracking is based on the executable name rather than its full path. A different process with the same name may therefore be mistaken for the game.
+
+## Requirements
+
+- Windows 10 or later, 64-bit.
+- A game executable that can be started directly from its installation directory.
+- For building from source: Visual Studio with the Desktop development with C++ workload, a compatible Windows SDK, and a C++ toolset.
+
+## Limitations
+
+- Steam game-closing integration is not implemented.
+- RockstarBridge monitors the game process; it does not terminate the game.
+- If the monitored process does not appear within 180 seconds, RockstarBridge exits.
+- Automatic detection currently targets GTA V Enhanced. Other titles can only be tested through custom launch mode.

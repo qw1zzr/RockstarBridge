@@ -1,0 +1,36 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.VC.db
+*.VC.VC.opendb
+*.sdf
+*.opensdf
+ipch/
+
+# Build output
+**/x64/
+**/Win32/
+**/Debug/
+**/Release/
+**/obj/
+*.obj
+*.pdb
+*.ilk
+*.idb
+*.pch
+*.res
+*.tlog
+*.ps1
+*.recipe
+*.iobj
+*.ipdb
+*.dt.*
+*.log
+
+# OS / editor files
+Thumbs.db
+.DS_Store
+
+# Release binaries are uploaded as GitHub Release assets, not committed
+/dist/
