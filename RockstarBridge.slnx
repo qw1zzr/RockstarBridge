@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="RockstarBridge/RockstarBridge.vcxproj" Id="e448857a-2695-4132-88e3-fe812c0b67e3" />
+</Solution>
