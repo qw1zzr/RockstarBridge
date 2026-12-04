@@ -66,7 +66,7 @@ The repository includes an `images` folder with artwork for customizing the game
 
 | File | Purpose | Recommended dimensions |
 |---|---|---:|
-| `main_icon.png` | Small game icon in the library | 256x256 |
+| `main_icon.png` | Small game icon in the library | 256 x 256 |
 | `main_image.jpg` | Main library image | 600 × 900 |
 | `big_picture.png` | Wide artwork for Big Picture and recent games | 920 × 430 |
 | `logo.png` | Game logo on the main library page | 1280 × 720 |
