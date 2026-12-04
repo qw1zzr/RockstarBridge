@@ -15,6 +15,18 @@ RockstarBridge starts a game executable from a selected directory and remains ac
 
 Custom launch mode can be tried with other Rockstar Games Launcher titles, but compatibility is not guaranteed. Games may use different launcher processes, bootstrap executables, or process names.
 
+## Fixing the Steam Client error
+
+When you add `PlayGTAV.exe` from the original Rockstar Games Launcher or Epic Games installation to Steam as a non-Steam game, starting it may result in a **Steam Client error**.
+
+RockstarBridge provides an alternative launch method for this setup:
+
+1. Place `RockstarBridge.exe` somewhere convenient, for example in your Documents folder.
+2. In Steam, add `RockstarBridge.exe` as the non-Steam game's executable instead of `PlayGTAV.exe`.
+3. Configure the launch arguments if needed, following the instructions below.
+
+This allows Steam to track the game through RockstarBridge instead of launching `PlayGTAV.exe` directly.
+
 ## Usage
 
 ### Custom game directory
@@ -47,6 +59,24 @@ RockstarBridge does not modify Steam settings automatically. The exact setup dep
 ### Automatic GTA V Enhanced detection
 
 When started without arguments, RockstarBridge searches for a standard GTA V Enhanced installation. If it finds `PlayGTAV.exe`, it starts it and monitors the GTA V Enhanced game processes.
+
+## Steam library artwork
+
+The repository includes an `images` folder with artwork for customizing the game's page in the Steam client:
+
+| File | Purpose | Recommended dimensions |
+|---|---|---:|
+| `main_icon.png` | Small game icon in the library | — |
+| `main_image.jpg` | Main library image | 600 × 900 |
+| `big_picture.png` | Wide artwork for Big Picture and recent games | 920 × 430 |
+| `logo.png` | Game logo on the main library page | 1280 × 720 |
+| `background.jpg` | Background on the main library page | 3840 × 1240 |
+
+These images are optional and are not required for RockstarBridge to work.
+
+Example of how the artwork looks when applied in the Steam library:
+
+![Steam library artwork example](images/example.png)
 
 ## How it works
 
