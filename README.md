@@ -2,6 +2,12 @@
 
 **A lightweight launch bridge for Rockstar Games titles.**
 
+
+![GitHub Release](https://img.shields.io/github/v/release/qw1zzr/RockstarBridge?label=Release&color=orange&link=https%3A%2F%2Fgithub.com%2Fqw1zzr%2FRockstarBridge%2Freleases%2Flatest)
+![Static Badge](https://img.shields.io/badge/Language-C%2B%2B-red)
+![Static Badge](https://img.shields.io/badge/OS-Windows-blue?link=%23%23Requirements)
+
+
 RockstarBridge starts a game executable from a selected directory and remains active while the game process is running. It is intended for setups where a game is started through Rockstar Games Launcher or a separate executable, while another application such as Steam needs to track the running process.
 
 ## Features
