@@ -40,18 +40,12 @@ RockstarBridge.exe --launch "D:\Games\MyRockstarGame" --exe Game.exe
 - Both arguments are required for custom launch mode.
 - The executable must be located directly inside the directory specified by `--launch`.
 
-For example:
-
-```text
---launch "D:\Games\Example" --exe Example.exe
-```
-
 ### Steam launch options
 
-Set `RockstarBridge.exe` as the game's executable in Steam, then place the custom arguments in the game's Launch Options:
+Set `RockstarBridge.exe` as the game's executable in Steam, then place the custom arguments in the game's Launch Options, For example if you want add GTA V Legacy:
 
 ```text
---launch "D:\Games\MyRockstarGame" --exe Game.exe
+--launch "C:\Program Files\Rockstar Games\Grand Theft Auto V" --exe PlayGTAV.exe
 ```
 
 RockstarBridge does not modify Steam settings automatically. The exact setup depends on how the game is configured in the Steam library.
